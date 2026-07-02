@@ -46,3 +46,6 @@ next-env.d.ts
 
 # design handoff source (not project source)
 *.zip
+
+.vercel
+.env*
