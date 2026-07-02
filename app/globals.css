@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0e2334;
+  --navy-800: #13202b;
+  --accent: #cf6b44;
+  --cream: #f4eee2;
+  --cream-soft: #f6efe3;
+  --cream-card: #fbf7ef;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-800: var(--navy-800);
+  --color-accent: var(--accent);
+  --color-cream: var(--cream);
+  --color-cream-soft: var(--cream-soft);
+  --color-cream-card: var(--cream-card);
+
+  --font-display: var(--font-bricolage);
+  --font-body: var(--font-hanken);
+  --font-serif-accent: var(--font-instrument-serif);
+  --font-cormorant: var(--font-cormorant-garamond);
+  --font-script: var(--font-sacramento);
+
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--navy);
+  font-family: var(--font-body), sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.container-max {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-max {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.text-hero {
+  font-size: clamp(2.5rem, 6.5vw, 3.875rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.text-display-lg {
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.text-display-cta {
+  font-size: clamp(2.25rem, 5vw, 3.125rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.text-numeral {
+  font-size: clamp(2.25rem, 4vw, 2.875rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.marquee-track {
+  display: inline-flex;
+  width: max-content;
+  animation: marquee 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
