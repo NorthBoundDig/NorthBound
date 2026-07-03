@@ -72,16 +72,17 @@ function BookingModalCard({ onClose }: { onClose: () => void }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-90 flex items-center justify-center bg-navy/55 p-6 backdrop-blur-sm"
+      className="fixed inset-0 z-90 overflow-y-auto bg-navy/55 backdrop-blur-sm"
     >
-      <motion.div
-        onClick={(e) => e.stopPropagation()}
-        initial={{ opacity: 0, y: 16, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 16, scale: 0.98 }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="grid w-full max-w-230 grid-cols-1 overflow-hidden rounded-[22px] bg-cream-soft shadow-[0_40px_90px_-30px_rgba(14,35,52,0.6)] md:grid-cols-[0.82fr_1fr]"
-      >
+      <div className="flex min-h-full items-center justify-center p-6">
+        <motion.div
+          onClick={(e) => e.stopPropagation()}
+          initial={{ opacity: 0, y: 16, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 16, scale: 0.98 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="grid w-full max-w-230 grid-cols-1 overflow-hidden rounded-[22px] bg-cream-soft shadow-[0_40px_90px_-30px_rgba(14,35,52,0.6)] md:grid-cols-[0.82fr_1fr]"
+        >
         {/* Left brand panel */}
         <div className="relative flex flex-col justify-between overflow-hidden bg-navy px-8.5 py-10 text-cream">
           <div
@@ -253,7 +254,8 @@ function BookingModalCard({ onClose }: { onClose: () => void }) {
             </div>
           )}
         </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </motion.div>
   );
 }
