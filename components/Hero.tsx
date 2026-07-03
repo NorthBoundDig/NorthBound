@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { useBooking } from "@/lib/booking-context";
+import apertureHero from "@/public/work/aperture-hero.png";
 
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
@@ -97,54 +99,45 @@ export function Hero() {
               <span className="h-2.75 w-2.75 rounded-full bg-[#6fae8f]" />
               <span className="ml-3 h-5 flex-1 rounded-[6px] bg-white/12" />
             </div>
-            <div className="relative flex h-77.5 flex-col overflow-hidden bg-[#1c1a17] font-body text-[#f3ece2] sm:h-92">
-              <div className="z-3 flex items-center justify-between px-5.5 py-4">
-                <span className="font-serif-accent text-lg tracking-[2px] sm:text-xl">
-                  ATELIER VESPER
+            <div className="relative flex h-77.5 flex-col overflow-hidden bg-white font-body sm:h-92">
+              <div className="z-3 flex items-center justify-between bg-white px-5.5 py-3.5">
+                <span className="font-serif-accent text-lg tracking-[1px] text-[#1a1a1a] sm:text-xl">
+                  APER<span className="text-[#c1483a]">TURE</span>
                 </span>
-                <div className="hidden items-center gap-4 text-[10px] font-medium uppercase tracking-[0.14em] text-[#bdb2a3] md:flex">
-                  <span>Projects</span>
-                  <span>Studio</span>
-                  <span>Journal</span>
-                  <span className="rounded-[2px] border border-[#d6b47a]/50 px-3.25 py-1.5 text-[#d6b47a]">
-                    Enquire
+                <div className="hidden items-center gap-4 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#2b2b2b] md:flex">
+                  <span className="border-b-2 border-[#c1483a] pb-1 text-[#c1483a]">
+                    Home
                   </span>
+                  <span>Gallery</span>
+                  <span>About</span>
+                  <span>Contact</span>
                 </div>
               </div>
-              <div className="grid flex-1 grid-cols-[1.1fr_0.9fr]">
-                <div className="flex flex-col justify-center px-5.5 pb-4.5">
-                  <span className="text-[10px] font-semibold tracking-[0.3em] text-[#d6b47a]">
-                    Interior Design Studio
+              <div className="relative flex-1 overflow-hidden">
+                <Image
+                  src={apertureHero}
+                  alt="Manhattan Bridge viewed from a Brooklyn street"
+                  fill
+                  sizes="(min-width: 768px) 530px, 90vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/25" />
+                <div className="relative flex h-full flex-col justify-center px-5.5 pb-4.5">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#d9694f]">
+                    Freelance Photographer
                   </span>
-                  <h4 className="mt-3 font-serif-accent text-[32px] font-normal leading-[0.98] text-[#f6f0e6] sm:text-[44px]">
-                    Spaces that
+                  <h4 className="mt-2.5 font-serif-accent text-[26px] font-normal leading-[1.05] text-white sm:text-[34px]">
+                    Capturing Light,
                     <br />
-                    <span className="italic text-[#d6b47a]">breathe.</span>
+                    Framing Moments
                   </h4>
-                  <p className="mt-3 hidden max-w-57.5 text-xs leading-relaxed text-[#b3a896] sm:block">
-                    Considered interiors for homes that feel as good as they
-                    look.
+                  <p className="mt-2.5 hidden max-w-60 text-[11px] leading-relaxed text-white/70 sm:block">
+                    Portrait, editorial, and landscape photography based in
+                    the city, available worldwide.
                   </p>
-                  <span className="mt-4 w-fit rounded-[2px] bg-[#d6b47a] px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#1c1a17]">
-                    View portfolio
+                  <span className="mt-4 w-fit border border-white/70 px-4 py-2 text-[9px] font-bold uppercase tracking-[0.14em] text-white">
+                    View Gallery
                   </span>
-                </div>
-                <div className="relative overflow-hidden bg-[linear-gradient(155deg,#5a4f3f,#2a2520_70%)]">
-                  <div className="absolute inset-x-4.5 top-4.5 bottom-11.5 rounded-sm bg-[linear-gradient(160deg,#b9a98f,#6e5d47_55%,#33291f)] shadow-[0_16px_30px_-16px_rgba(0,0,0,0.6)]" />
-                  <div className="absolute right-7.5 top-7.5 h-16 w-16 rounded-full border border-[#f3ece2]/35" />
-                  <div className="absolute inset-x-4.5 bottom-4 flex items-end justify-between text-[#e9e0d2]">
-                    <div>
-                      <div className="text-[8px] tracking-[0.2em] opacity-70">
-                        FEATURED
-                      </div>
-                      <div className="font-serif-accent text-[15px]">
-                        The Linden Residence
-                      </div>
-                    </div>
-                    <div className="text-[9px] tracking-[0.18em] opacity-70">
-                      01 — 06
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
